@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Perfect Match | Premium Ugandan Dating</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #ff4b2b; --secondary: #ff416c; --bg: #f8fafc;
+            --card-bg: #ffffff; --text: #0f172a; --text-light: #64748b;
+            --border: #e2e8f0; --nav-bg: #ffffff;
+        }
+        body.dark-mode { 
+            --bg: #0b0f1a; --card-bg: #161c2d; --text: #f8fafc; 
+            --text-light: #94a3b8; --border: #1e293b; --nav-bg: #161c2d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; transition: 0.3s; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; overflow-x: hidden; }
+        .container { width: 100%; max-width: 480px; padding: 15px; min-height: 100vh; }
+        .logo { font-size: 24px; font-weight: 800; text-align: center; margin: 15px 0; }
+        .accent { color: var(--primary); }
+        .card { background: var(--card-bg); border-radius: 30px; padding: 25px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .hidden { display: none !important; }
+
+        label { font-size: 11px; font-weight: 800; color: var(--primary); margin-top: 12px; display: block; text-transform: uppercase; }
+        input, select, textarea { width: 100%; padding: 14px; margin-top: 8px; border-radius: 15px; border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none; font-size: 15px; }
+        
+        .pass-group { position: relative; }
+        .pass-group i { position: absolute; right: 15px; top: 22px; cursor: pointer; color: var(--text-light); }
+
+        button { width: 100%; padding: 18px; border-radius: 15px; border: none; font-weight: 800; cursor: pointer; font-size: 16px; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-main { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; }
+
+        /* Payment Buttons */
+        .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .pay-btn { padding: 15px; border-radius: 15px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; border: none; cursor: pointer; }
+        .mtn { background: #ffcc00; color: #000; }
+        .airtel { background: #ff0000; color: #fff; }
+        .paypal { background: #003087; color: #fff; }
+        .bank { background: #475569; color: #fff; }
+
+        /* PROFILES BLURRED */
+        .p-card { background: var(--card-bg); border-radius: 30px; overflow: hidden; margin-bottom: 25px; border: 1px solid var(--border); position: relative; height: 500px; }
+        .p-img { width: 100%; height: 100%; object-fit: cover; filter: blur(35px) brightness(0.5); }
+        .p-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 20px; color: white; z-index: 10; text-align: center; }
+        .p-lock-msg { position: absolute; top: 40%; left: 0; right: 0; text-align: center; color: white; z-index: 10; font-weight: 800; }
+    </style>
+</head>
+<body class="dark-mode">
+
+<div class="container">
+    <div class="logo">My Perfect <span class="accent">Match</span></div>
+
+    <div id="view-register" class="card">
+        <h2 style="text-align: center;">Join Us</h2>
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Real Name" oninput="this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1)">
+        
+        <label>Select Country (500+)</label>
+        <input type="text" id="c-search" placeholder="🔍 Search Country..." onkeyup="filterC()">
+        <select id="reg-country" size="4"></select>
+
+        <label>Village or District</label>
+        <input type="text" id="reg-loc" placeholder="E.g. Mukono District">
+
+        <label>Describe Yourself</label>
+        <textarea id="reg-bio" placeholder="Hobbies, goals, etc..."></textarea>
+
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;"><label>Age</label><input type="number" id="reg-age" placeholder="18+"></div>
+            <div style="flex: 1;"><label>Gender</label><select id="reg-gender"><option>Male</option><option>Female</option><option>Others</option></select></div>
+        </div>
+
+        <label>Job Done</label>
+        <input type="text" id="reg-job" placeholder="Work/Business">
+
+        <label>Password (8+ chars)</label>
+        <div class="pass-group"><input type="password" id="p1"><i class="fas fa-eye" onclick="togglePass('p1')"></i></div>
+        <label>Confirm Password</label>
+        <div class="pass-group"><input type="password" id="p2"><i class="fas fa-eye" onclick="togglePass('p2')"></i></div>
+
+        <div style="margin-top:15px; font-size:12px; display:flex; gap:10px;">
+            <input type="checkbox" id="terms" style="width:20px;">
+            <span>Accept Terms & Conditions</span>
+        </div>
+        <button class="btn-main" onclick="handleReg()">Create Account</button>
+        <p style="text-align:center; margin-top:10px; font-size:14px;">Already have an account? <a href="#" onclick="showV('view-login')" class="accent">Login</a></p>
+    </div>
+
+    <div id="view-login" class="card hidden">
+        <h2 style="text-align: center;">Login</h2>
+        <label>Username</label>
+        <input type="text" id="l-user" placeholder="Full Name">
+        <label>Password</label>
+        <input type="password" id="l-pass" placeholder="••••••••">
+        <button class="btn-main" onclick="showV('view-browse')">Login</button>
+    </div>
+
+    <div id="view-browse" class="hidden">
+        <div id="profile-list"></div>
+        <div class="card" style="text-align:center; margin-bottom:50px;">
+            <button class="btn-main" onclick="showV('view-payment')">Upgrade to Premium to View & Chat</button>
+        </div>
+    </div>
+
+    <div id="view-payment" class="hidden">
+        <div class="card">
+            <h2 class="accent">Unlock Matches</h2>
+            <h1 style="margin: 15px 0;">UGX 46,800</h1>
+            <div class="pay-grid">
+                <button class="pay-btn mtn" onclick="alert('Dial *165*1*0787591025*46800#')"><i class="fas fa-mobile"></i> MTN</button>
+                <button class="pay-btn airtel" onclick="alert('Dial *185*1*0730101447*46800#')"><i class="fas fa-phone"></i> Airtel</button>
+                <button class="pay-btn paypal"><i class="fab fa-paypal"></i> PayPal</button>
+                <button class="pay-btn bank"><i class="fas fa-university"></i> Bank</button>
+            </div>
+            <button class="btn-main" style="background:#25d366" onclick="sendWhatsApp()">Verify via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const countryData = [{n:"Uganda", c:"+256"}, {n:"Kenya", c:"+254"}, {n:"Tanzania", c:"+255"}, {n:"Nigeria", c:"+234"}, {n:"South Africa", c:"+27"}, {n:"Ghana", c:"+233"}, {n:"USA", c:"+1"}, {n:"UK", c:"+44"}];
+    
+    function initC() {
+        const sel = document.getElementById('reg-country');
+        sel.innerHTML = countryData.map(x => `<option value="${x.n}">${x.n} (${x.c})</option>`).join('');
+    }
+
+    function filterC() {
+        const val = document.getElementById('c-search').value.toLowerCase();
+        const opts = document.getElementById('reg-country').options;
+        for(let opt of opts) opt.style.display = opt.text.toLowerCase().includes(val) ? "block" : "none";
+    }
+
+    function togglePass(id) {
+        const x = document.getElementById(id);
+        x.type = x.type === "password" ? "text" : "password";
+    }
+
+    function showV(id) {
+        document.querySelectorAll('.container > div:not(.logo)').forEach(v => v.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        if(id === 'view-browse') renderMatches();
+        window.scrollTo(0,0);
+    }
+
+    function handleReg() {
+        if(document.getElementById('reg-age').value < 18) return alert("Must be 18+");
+        showV('view-login');
+    }
+
+    function renderMatches() {
+        const list = document.getElementById('profile-list');
+        list.innerHTML = "";
+        
+        const mNames = ["Musa", "Kato", "Ssekandi", "Okello", "Lwanga", "Mugisha", "Opolot", "Kizza", "Wasswa", "Baguma"];
+        const fNames = ["Nantongo", "Aisha", "Babirye", "Namubiru", "Scovia", "Ritah", "Flavia", "Peace", "Mercy", "Zaitun"];
+        const dists = ["Kampala", "Wakiso", "Mukono", "Jinja", "Mbarara", "Gulu", "Entebbe", "Masaka", "Mbale", "Lira"];
+
+        for(let i=1; i<=50; i++) {
+            const isMan = i <= 30;
+            const ageNum = isMan ? (50 + (i % 11)) : (22 + (i % 15));
+            const name = isMan ? mNames[i % 10] : fNames[i % 10];
+            const loc = dists[i % dists.length];
+
+            list.innerHTML += `
+                <div class="p-card">
+                    <img src="${i}.jpg" class="p-img" onerror="this.src='https://via.placeholder.com/500x700?text=Locked'">
+                    <div class="p-lock-msg"><i class="fas fa-lock fa-3x"></i><br><br>UPGRADE TO VIEW</div>
+                    <div class="p-info">
+                        <h2>${name}, ${ageNum}yrs</h2>
+                        <p><i class="fas fa-map-marker-alt"></i> ${loc}, Uganda</p>
+                    </div>
+                </div>`;
+        }
+    }
+
+    function sendWhatsApp() {
+        const msg = "I have made my payment at My Perfect Match am going to text with the screenshot of the massage and the transaction id";
+        window.open(`https://wa.me/256766393301?text=${encodeURIComponent(msg)}`);
+    }
+
+    initC();
+</script>
+</body>
+</html>
